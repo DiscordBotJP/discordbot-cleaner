@@ -94,6 +94,7 @@ async def send_startup_log(bot_user: discord.ClientUser | None, guild_count: int
         message='discordbot-cleaner is ready.',
         safe_details={
             'botUser': str(bot_user),
+            'botUserId': str(bot_user.id) if bot_user else None,
             'guildCount': guild_count,
         },
     )

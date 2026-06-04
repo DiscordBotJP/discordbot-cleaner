@@ -11,6 +11,8 @@ EXTENSIONS = (
     'garbage_collect',
 )
 
+logger = logging.getLogger(__name__)
+
 
 def build_intents() -> discord.Intents:
     intents = discord.Intents.none()
@@ -39,6 +41,12 @@ class CleanerBot(commands.Bot):
             return
 
         self._startup_event_sent = True
+        logger.info(
+            'discordbot-cleaner ready bot_user=%s bot_user_id=%s guild_count=%s',
+            self.user,
+            self.user.id if self.user else 'unknown',
+            len(self.guilds),
+        )
         await send_startup_log(self.user, len(self.guilds))
 
     async def on_app_command_error(

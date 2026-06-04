@@ -63,7 +63,7 @@ OPS_LOG_PROJECT=discordbot-cleaner
 
 ## ops-log-hub に送信するイベント
 
-- `startup`: Bot起動完了
+- `startup`: Bot起動完了。safe details に `botUser`、`botUserId`、`guildCount` を含める
 - `cleaner_scan_completed`: 削除候補スキャン完了
 - `cleaner_delete_completed`: 削除完了
 - `command_error`: コマンド実行エラー
