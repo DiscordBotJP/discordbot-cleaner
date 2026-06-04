@@ -1,4 +1,4 @@
-# Discord Cleaner Bot
+# discordbot-cleaner
 
 退出済みユーザーが残したメッセージを、管理者が確認してから削除するための単機能Discord Botです。
 
@@ -61,7 +61,7 @@ OPS_LOG_PROJECT=discordbot-cleaner
 - `mise.toml` でRailway/RailpackのPython attestation問題を回避
 - 起動コマンド: `Procfile` の `web: python main.py`
 
-## ops-log-hub events
+## ops-log-hub に送信するイベント
 
 - `startup`: Bot起動完了
 - `cleaner_scan_completed`: 削除候補スキャン完了
