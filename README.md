@@ -63,7 +63,7 @@ OPS_LOG_PROJECT=discordbot-cleaner
 
 ## ops-log-hub に送信するイベント
 
-- `startup`: Bot起動完了
+- `startup`: Bot起動完了。safe details に `botUser`、`botUserId`、`guildCount` を含める
 - `cleaner_scan_completed`: 削除候補スキャン完了
 - `cleaner_delete_completed`: 削除完了
 - `command_error`: コマンド実行エラー
@@ -73,11 +73,24 @@ OPS_LOG_PROJECT=discordbot-cleaner
 ```bash
 python -m venv .venv
 . .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt flake8
 DISCORD_BOT_TOKEN=dummy OPS_LOG_HUB_URL= python -m compileall main.py constants extensions utils
+DISCORD_BOT_TOKEN=dummy OPS_LOG_HUB_URL= python -m flake8 main.py constants extensions utils
 DISCORD_BOT_TOKEN=dummy OPS_LOG_HUB_URL= python - <<'PY'
 from main import build_intents
 intents = build_intents()
 print(intents.guilds, intents.guild_messages, intents.message_content)
+PY
+DISCORD_BOT_TOKEN=dummy OPS_LOG_HUB_URL=https://example.invalid OPS_LOG_HUB_KEY=dummy python - <<'PY'
+import asyncio
+from types import SimpleNamespace
+
+import utils.ops_log as ops_log
+
+captured = []
+ops_log.post_event = captured.append
+
+asyncio.run(ops_log.send_startup_log(SimpleNamespace(id=1067935503221002290), 3))
+print(captured[0]["aiView"]["safeDetails"]["botUserId"])
 PY
 ```
